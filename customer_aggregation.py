@@ -3,11 +3,18 @@ import pandas as pd
 import boto3
 
 # MySQL connection
-connection = mysql.connector.connect(
+'''connection = mysql.connector.connect(
     host="mysql-db",
     port=3306,
     user="sdv_user",
     password="root123",
+    database="sdv_db"
+)'''
+connection = mysql.connector.connect(
+    host="127.0.0.1",
+    port=3306,
+    user="sdv_user",
+    password="testpass123",
     database="sdv_db"
 )
 
@@ -39,7 +46,7 @@ try:
     print("\nAggregation Results:")
     print(agg_df)
 
-    # Upload aggregation CSV to AWS S3
+    '''# Upload aggregation CSV to AWS S3
     s3 = boto3.client("s3")
     bucket_name = "sdm-stage-bucket"
     s3_key = "03312026070345-0/srcmodel/customer_aggregation.csv"
@@ -52,7 +59,7 @@ try:
     )
 
     print("\nAggregation CSV uploaded to S3 successfully")
-    print(f"S3 Path: s3://{bucket_name}/customer_aggregation.csv")
+    print(f"S3 Path: s3://{bucket_name}/customer_aggregation.csv")'''
 
 finally:
     cursor.close()
