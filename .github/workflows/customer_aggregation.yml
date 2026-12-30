@@ -42,3 +42,5 @@ jobs:
           MYSQL_PASSWORD: testpass123
         run: |
           python -c "import mysql.connector; c=mysql.connector.connect(host='127.0.0.1',user='sdv_user',password='testpass123',database='sdv_db'); print('MySQL connected successfully'); c.close()"
+      - name: Create customer data
+        run: python create_customer.py
