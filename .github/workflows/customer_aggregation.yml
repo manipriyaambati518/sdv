@@ -44,3 +44,13 @@ jobs:
           python -c "import mysql.connector; c=mysql.connector.connect(host='127.0.0.1',user='sdv_user',password='testpass123',database='sdv_db'); print('MySQL connected successfully'); c.close()"
       - name: Create customer data
         run: python create_customer.py
+      - name: Run customer aggregation
+        run: python customer_aggregation.py
+
+      - name: Upload CSV results
+        uses: actions/upload-artifact@v4 
+        with:
+          name: customer-results
+          path: |
+            customer.csv
+            customer_aggregation.csv
