@@ -34,21 +34,19 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install mysql-connector-python pandas boto3
+          pip install mysql-connector-python pandas pytest
 
-      - name: Check MySQL connection
-        env:
-          MYSQL_HOST: 127.0.0.1
-          MYSQL_PASSWORD: testpass123
-        run: |
-          python -c "import mysql.connector; c=mysql.connector.connect(host='127.0.0.1',user='sdv_user',password='testpass123',database='sdv_db'); print('MySQL connected successfully'); c.close()"
+      - name: Run mock unit tests
+        run: python -m pytest -v test_customer_aggregation.py
+
       - name: Create customer data
         run: python create_customer.py
+
       - name: Run customer aggregation
         run: python customer_aggregation.py
 
       - name: Upload CSV results
-        uses: actions/upload-artifact@v4 
+        uses: actions/upload-artifact@v4
         with:
           name: customer-results
           path: |
