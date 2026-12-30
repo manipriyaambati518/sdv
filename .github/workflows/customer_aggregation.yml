@@ -54,3 +54,4 @@ jobs:
           path: |
             customer.csv
             customer_aggregation.csv
+          if-no-files-found: error
