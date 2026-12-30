@@ -1,0 +1,44 @@
+name: Customer Aggregation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: testroot123
+          MYSQL_DATABASE: sdv_db
+          MYSQL_USER: sdv_user
+          MYSQL_PASSWORD: testpass123
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -ptestroot123"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install mysql-connector-python pandas boto3
+
+      - name: Check MySQL connection
+        env:
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PASSWORD: testpass123
+        run: |
+          python -c "import mysql.connector; c=mysql.connector.connect(host='127.0.0.1',user='sdv_user',password='testpass123',database='sdv_db'); print('MySQL connected successfully'); c.close()"
